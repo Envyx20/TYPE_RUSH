@@ -1,0 +1,397 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>TYPE RUSH – Typing Speed Challenge</title>
+    <meta
+      name="description"
+      content="TYPE RUSH is a typing speed challenge. Test your WPM and accuracy across four difficulty levels and track your progress over time."
+    />
+    <meta name="theme-color" content="#06070b" />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%2322d3ee%22/%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23a855f7%22/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2214%22%20fill%3D%22%2306070b%22/%3E%3Crect%20x%3D%227%22%20y%3D%2211%22%20width%3D%2250%22%20height%3D%2242%22%20rx%3D%2210%22%20fill%3D%22none%22%20stroke%3D%22url%28%23g%29%22%20stroke-width%3D%224%22/%3E%3Cpath%20d%3D%22M35%2015%20L21%2035%20H31%20L27%2049%20L43%2027%20H33%20Z%22%20fill%3D%22url%28%23g%29%22/%3E%3C/svg%3E"
+      type="image/svg+xml"
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=Figtree:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/style.css" />
+    <script>
+      try {
+        var s = JSON.parse(localStorage.getItem('typerush.settings.v1') || '{}');
+        if (s.theme === 'light') document.documentElement.setAttribute('data-theme', 'light');
+      } catch (e) {}
+    </script>
+  </head>
+  <body>
+    <div class="bg" aria-hidden="true">
+      <div class="bg-grid"></div>
+      <div class="bg-glow bg-glow-a"></div>
+      <div class="bg-glow bg-glow-b"></div>
+      <div class="bg-grain"></div>
+    </div>
+
+    <header class="topbar">
+      <a href="#/" class="brand" aria-label="TYPE RUSH home">
+        <svg class="brand-logo" viewBox="0 0 64 64" aria-hidden="true">
+          <defs>
+            <linearGradient id="lg" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="var(--neon-blue)" />
+              <stop offset="1" stop-color="var(--neon-purple)" />
+            </linearGradient>
+          </defs>
+          <rect
+            x="5"
+            y="9"
+            width="54"
+            height="46"
+            rx="11"
+            fill="none"
+            stroke="url(#lg)"
+            stroke-width="4"
+          />
+          <rect x="11" y="15" width="42" height="30" rx="6" fill="url(#lg)" opacity=".16" />
+          <path d="M35 14 L21 35 H31 L27 50 L43 27 H33 Z" fill="url(#lg)" />
+        </svg>
+        <span class="brand-text">TYPE<span>RUSH</span></span>
+      </a>
+      <nav class="nav" aria-label="Main">
+        <a href="#/" data-nav="home">Home</a>
+        <a href="#/test" data-nav="test">Test</a>
+        <a href="#/stats" data-nav="stats">Stats</a>
+      </nav>
+      <div class="top-actions">
+        <button
+          class="icon-btn"
+          id="soundToggle"
+          type="button"
+          aria-pressed="true"
+          title="Sound effects"
+        >
+          <svg class="ico-on" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M4 9v6h4l5 4V5L8 9H4z" />
+            <path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" fill="none" />
+          </svg>
+          <svg class="ico-off" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M4 9v6h4l5 4V5L8 9H4z" />
+            <path d="M17 9l5 6M22 9l-5 6" fill="none" />
+          </svg>
+          <span class="sr-only">Toggle sound effects</span>
+        </button>
+        <button class="icon-btn" id="themeToggle" type="button" title="Light / dark mode">
+          <svg class="ico-moon" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z" />
+          </svg>
+          <svg class="ico-sun" viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="12" cy="12" r="4.2" />
+            <path
+              d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"
+              fill="none"
+            />
+          </svg>
+          <span class="sr-only">Toggle light and dark mode</span>
+        </button>
+      </div>
+    </header>
+
+    <main id="app">
+      <section class="view" id="view-home" data-view="home" aria-labelledby="homeTitle">
+        <div class="hero">
+          <div class="hero-copy">
+            <p class="eyebrow reveal" style="--d: 0">// Typing Speed Challenge</p>
+            <h1 id="homeTitle" class="hero-title reveal" style="--d: 1">
+              <span class="ht-line">TYPE</span>
+              <span class="ht-line ht-accent">RUSH</span>
+            </h1>
+            <p class="hero-intro reveal" style="--d: 2">
+              How fast are your fingers, really? Pick a difficulty, choose a time limit and race the
+              clock. Every keystroke is scored live — correct characters glow green, mistakes flash
+              red — and every run is saved so you can watch yourself get faster.
+            </p>
+            <div class="hero-cta reveal" style="--d: 3">
+              <button class="btn btn-primary btn-lg" type="button" data-action="start">
+                <span>Start Typing Test</span>
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M5 12h13M13 6l6 6-6 6" fill="none" />
+                </svg>
+              </button>
+              <a class="btn btn-ghost btn-lg" href="#/stats">View statistics</a>
+            </div>
+            <p class="hero-hint reveal" style="--d: 4">
+              <kbd>Enter</kbd> to start · timer begins on your first keystroke
+            </p>
+          </div>
+
+          <aside class="record-card reveal" style="--d: 2" aria-labelledby="recordTitle">
+            <div class="record-head">
+              <h2 id="recordTitle">Your record</h2>
+              <span class="pill" id="homeTestsPill">0 tests</span>
+            </div>
+            <div id="homeRecord"></div>
+          </aside>
+        </div>
+
+        <div class="modes">
+          <article class="mode-card reveal" style="--d: 4">
+            <span class="mode-tag tag-easy">Easy</span>
+            <h3>Short &amp; simple</h3>
+            <p>Bite-sized everyday sentences. Perfect for warming up and building rhythm.</p>
+          </article>
+          <article class="mode-card reveal" style="--d: 5">
+            <span class="mode-tag tag-medium">Medium</span>
+            <h3>Normal paragraphs</h3>
+            <p>Natural prose with capitals and punctuation — the way real writing flows.</p>
+          </article>
+          <article class="mode-card reveal" style="--d: 6">
+            <span class="mode-tag tag-hard">Hard</span>
+            <h3>Long &amp; brutal</h3>
+            <p>Dense paragraphs packed with numbers, symbols, quotes and rare words.</p>
+          </article>
+          <article class="mode-card reveal" style="--d: 7">
+            <span class="mode-tag tag-custom">Custom</span>
+            <h3>Your own text</h3>
+            <p>Paste a speech, code comment or song lyric and practice exactly what you need.</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="view" id="view-test" data-view="test" aria-label="Typing test">
+        <div class="config" role="group" aria-label="Test settings">
+          <div class="seg" role="radiogroup" aria-label="Difficulty" id="difficultySeg">
+            <button type="button" role="radio" data-difficulty="easy">Easy</button>
+            <button type="button" role="radio" data-difficulty="medium">Medium</button>
+            <button type="button" role="radio" data-difficulty="hard">Hard</button>
+            <button type="button" role="radio" data-difficulty="custom">Custom</button>
+          </div>
+          <div class="seg" role="radiogroup" aria-label="Time limit" id="durationSeg">
+            <button type="button" role="radio" data-duration="15">15s</button>
+            <button type="button" role="radio" data-duration="30">30s</button>
+            <button type="button" role="radio" data-duration="60">60s</button>
+            <button type="button" role="radio" data-duration="120">120s</button>
+          </div>
+          <label class="switch" title="Show a 3-2-1 countdown before each test">
+            <input type="checkbox" id="countdownToggle" />
+            <span class="switch-track"><span class="switch-thumb"></span></span>
+            <span>Countdown</span>
+          </label>
+        </div>
+
+        <div class="hud" aria-live="off">
+          <div class="hud-item hud-time">
+            <span class="hud-label">Time</span>
+            <span class="hud-value" id="hudTime">30</span>
+          </div>
+          <div class="hud-item">
+            <span class="hud-label">WPM</span>
+            <span class="hud-value" id="hudWpm">0</span>
+          </div>
+          <div class="hud-item">
+            <span class="hud-label">Accuracy</span>
+            <span class="hud-value" id="hudAcc">–</span>
+          </div>
+          <div class="hud-item">
+            <span class="hud-label">Errors</span>
+            <span class="hud-value" id="hudErr">0</span>
+          </div>
+          <div class="hud-item hud-progress-text">
+            <span class="hud-label" id="hudProgLabel">Characters</span>
+            <span class="hud-value" id="hudProg">0</span>
+          </div>
+        </div>
+        <div class="timebar" aria-hidden="true"><div class="timebar-fill" id="timebar"></div></div>
+
+        <div class="typing-box" id="typingBox" data-phase="idle">
+          <div class="typing-viewport">
+            <div class="typing-text" id="typingText" aria-hidden="true"></div>
+            <div class="caret" id="caret" aria-hidden="true"></div>
+          </div>
+          <textarea
+            id="typingInput"
+            class="typing-input"
+            aria-label="Type the text shown here"
+            autocomplete="off"
+            autocorrect="off"
+            autocapitalize="off"
+            spellcheck="false"
+          ></textarea>
+          <div class="overlay overlay-focus" id="focusOverlay">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3l14 9-6 1.5L10 20z" /></svg>
+            <span>Click here or press any key to focus</span>
+          </div>
+          <div class="overlay overlay-countdown" id="countdownOverlay" aria-live="assertive">
+            <span class="count-num" id="countNum">3</span>
+          </div>
+          <div class="overlay overlay-idle" id="idleOverlay">
+            <button type="button" class="btn btn-primary" data-action="begin">Start</button>
+            <span>or press any key</span>
+          </div>
+        </div>
+        <p class="type-hint" id="typeHint">
+          Start typing — the timer begins on your first keystroke.
+        </p>
+
+        <div class="test-actions">
+          <button class="btn btn-ghost" type="button" data-action="restart" title="Restart (Esc)">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M4 12a8 8 0 1 0 2.4-5.7M4 4v4h4" fill="none" />
+            </svg>
+            Restart <kbd>Esc</kbd>
+          </button>
+          <button
+            class="btn btn-ghost"
+            type="button"
+            data-action="new"
+            id="newTextBtn"
+            title="New paragraph (Alt+N)"
+          >
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M4 7h11l-3-3M20 17H9l3 3M20 7l-4 0M4 17h4" fill="none" />
+            </svg>
+            <span id="newTextLabel">New paragraph</span> <kbd>Alt+N</kbd>
+          </button>
+        </div>
+
+        <div class="keyboard" id="keyboard" aria-hidden="true"></div>
+      </section>
+
+      <section class="view" id="view-results" data-view="results" aria-labelledby="resultsTitle">
+        <div class="results-head">
+          <div>
+            <p class="eyebrow">// Test complete</p>
+            <h1 id="resultsTitle" class="section-title">Results</h1>
+            <p class="results-mode" id="resultsMode"></p>
+          </div>
+          <div class="pb-badge" id="pbBadge" hidden>
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M12 2l2.9 6.3 6.9.7-5.2 4.6 1.5 6.8L12 17l-6.1 3.4 1.5-6.8L2.2 9l6.9-.7z" />
+            </svg>
+            <span id="pbText">New personal best!</span>
+          </div>
+        </div>
+
+        <div class="results-grid" aria-live="polite">
+          <div class="big-stat big-wpm">
+            <span class="big-label">Words per minute</span>
+            <span class="big-value" id="rWpm">0</span>
+            <span class="big-sub" id="rRaw">Raw 0</span>
+          </div>
+          <div class="big-stat big-acc">
+            <span class="big-label">Accuracy</span>
+            <span class="big-value" id="rAcc">0<small>%</small></span>
+            <span class="big-sub" id="rKeys">0 keystrokes</span>
+          </div>
+          <div class="mini-stats">
+            <div class="mini"><span>Correct characters</span><b class="ok" id="rCorrect">0</b></div>
+            <div class="mini">
+              <span>Incorrect characters</span><b class="bad" id="rIncorrect">0</b>
+            </div>
+            <div class="mini"><span>Total characters typed</span><b id="rTotal">0</b></div>
+            <div class="mini"><span>Test duration</span><b id="rDuration">0s</b></div>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-head">
+            <h2>Speed over time</h2>
+            <span class="muted small">Hover the chart for second-by-second detail</span>
+          </div>
+          <div class="chart-host chart-tall" id="resultChart"></div>
+        </div>
+
+        <div class="results-actions">
+          <button class="btn btn-primary" type="button" data-action="next">
+            Next test <kbd>Enter</kbd>
+          </button>
+          <button class="btn btn-ghost" type="button" data-action="retry">
+            Retry same text <kbd>Esc</kbd>
+          </button>
+          <a class="btn btn-ghost" href="#/stats">View statistics</a>
+        </div>
+        <p class="formula muted small">
+          WPM = (correct characters ÷ 5) ÷ minutes · Raw WPM counts every typed character · Accuracy
+          = correct keystrokes ÷ all keystrokes (fixed mistakes still count).
+        </p>
+      </section>
+
+      <section class="view" id="view-stats" data-view="stats" aria-labelledby="statsTitle">
+        <div class="stats-head">
+          <div>
+            <p class="eyebrow">// Your progress</p>
+            <h1 id="statsTitle" class="section-title">Statistics</h1>
+          </div>
+          <div
+            class="seg seg-sm"
+            role="radiogroup"
+            aria-label="Filter by difficulty"
+            id="statsFilter"
+          >
+            <button type="button" role="radio" data-filter="all">All</button>
+            <button type="button" role="radio" data-filter="easy">Easy</button>
+            <button type="button" role="radio" data-filter="medium">Medium</button>
+            <button type="button" role="radio" data-filter="hard">Hard</button>
+            <button type="button" role="radio" data-filter="custom">Custom</button>
+          </div>
+        </div>
+
+        <div id="statsBody"></div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <span>TYPE RUSH</span>
+      <span class="muted">Results are stored only in this browser.</span>
+    </footer>
+
+    <dialog class="dialog" id="customDialog" aria-labelledby="customTitle">
+      <form method="dialog" id="customForm">
+        <h2 id="customTitle">Custom text</h2>
+        <p class="muted">
+          Paste or write the text you want to practice. Line breaks become spaces; curly quotes and
+          dashes are simplified so every character is typeable.
+        </p>
+        <textarea
+          id="customText"
+          rows="7"
+          maxlength="5000"
+          placeholder="Type or paste at least 10 characters…"
+        ></textarea>
+        <div class="dialog-meta">
+          <span class="field-error" id="customError" role="alert"></span>
+          <span class="muted small" id="customCount">0 / 5000</span>
+        </div>
+        <div class="dialog-actions">
+          <button type="button" class="btn btn-ghost" data-close>Cancel</button>
+          <button type="submit" class="btn btn-primary">Use this text</button>
+        </div>
+      </form>
+    </dialog>
+
+    <dialog class="dialog dialog-sm" id="confirmDialog" aria-labelledby="confirmTitle">
+      <form method="dialog">
+        <h2 id="confirmTitle">Clear all history?</h2>
+        <p class="muted">
+          This permanently deletes every saved test result from this browser. Your personal best
+          will be reset.
+        </p>
+        <div class="dialog-actions">
+          <button type="button" class="btn btn-ghost" data-close>Cancel</button>
+          <button type="button" class="btn btn-danger" id="confirmClear">Delete history</button>
+        </div>
+      </form>
+    </dialog>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+    <script src="js/texts.js"></script>
+    <script src="js/storage.js"></script>
+    <script src="js/metrics.js"></script>
+    <script src="js/sound.js"></script>
+    <script src="js/charts.js"></script>
+    <script src="js/app.js"></script>
+  </body>
+</html>
